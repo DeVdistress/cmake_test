@@ -49,7 +49,8 @@ public:
         : pBuff(tmp.pBuff)
         , buffSize(tmp.buffSize)
     {
-        tmp.pBuff = nullptr; 
+        tmp.pBuff = nullptr;
+        tmp.buffSize = 0;
         std::cout << "( move constructor ) was executed" << std::endl;
     }
 
@@ -60,6 +61,7 @@ public:
         pBuff = tmp.pBuff;
 
         tmp.pBuff = nullptr;
+        tmp.buffSize = 0;
         std::cout << "( move assignment operator ) was executed" << std::endl;
         return *this;
     }
