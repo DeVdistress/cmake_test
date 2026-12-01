@@ -32,7 +32,7 @@ public:
         , buffSize(other.buffSize)
     {
         pBuff = new char[buffSize];
-        std::swap(pBuff, other.pBuff);
+        std::memcpy(pBuff, other.pBuff, buffSize);
         std::cout << "( copy constructor ) was executed" << std::endl;
     }
 
@@ -43,7 +43,7 @@ public:
             destroy();
             buffSize = other.buffSize;
             pBuff = new char[buffSize];
-            std::swap(pBuff, other.pBuff);
+            std::memcpy(pBuff, other.pBuff, buffSize);
             std::cout << "( copy assignment operator ) was executed" << std::endl;
         }
         return *this;
