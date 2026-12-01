@@ -37,11 +37,14 @@ public:
 
     TestMoveSemantic& operator=(const TestMoveSemantic& other)
     {
-        destroy();
-        buffSize = other.buffSize;
-        pBuff = new char[buffSize];
-        memcpy(pBuff, other.pBuff, buffSize);
-        std::cout << "( copy assignment operator ) was executed" << std::endl;
+        if (this != &other)
+        {
+            destroy();
+            buffSize = other.buffSize;
+            pBuff = new char[buffSize];
+            memcpy(pBuff, other.pBuff, buffSize);
+            std::cout << "( copy assignment operator ) was executed" << std::endl;
+        }
         return *this;
     }
 
@@ -56,13 +59,16 @@ public:
 
     TestMoveSemantic& operator=(TestMoveSemantic&& tmp)
     {
-        destroy();
-        buffSize = tmp.buffSize;
-        pBuff = tmp.pBuff;
-
-        tmp.pBuff = nullptr;
-        tmp.buffSize = 0;
-        std::cout << "( move assignment operator ) was executed" << std::endl;
+        if (this != &tmp)
+        {
+            destroy();
+            buffSize = tmp.buffSize;
+            pBuff = tmp.pBuff;
+    
+            tmp.pBuff = nullptr;
+            tmp.buffSize = 0;
+            std::cout << "( move assignment operator ) was executed" << std::endl;
+        }
         return *this;
     }
 
