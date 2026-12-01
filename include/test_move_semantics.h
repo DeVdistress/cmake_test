@@ -48,7 +48,7 @@ public:
         return *this;
     }
 
-    TestMoveSemantic(TestMoveSemantic&& tmp)
+    TestMoveSemantic(TestMoveSemantic&& tmp) noexcept
         : pBuff(tmp.pBuff)
         , buffSize(tmp.buffSize)
     {
@@ -57,7 +57,7 @@ public:
         std::cout << "( move constructor ) was executed" << std::endl;
     }
 
-    TestMoveSemantic& operator=(TestMoveSemantic&& tmp)
+    TestMoveSemantic& operator=(TestMoveSemantic&& tmp) noexcept
     {
         if (this != &tmp)
         {
