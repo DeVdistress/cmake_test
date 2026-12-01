@@ -72,7 +72,7 @@ public:
         return *this;
     }
 
-    static TestMoveSemantic factory(const std::string& buff)
+    static TestMoveSemantic factory(std::string_view buff)
     {
         TestMoveSemantic retBuff(buff);
         std::cout << "( factory ) was executed" << std::endl;
