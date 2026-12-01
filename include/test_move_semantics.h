@@ -2,9 +2,10 @@
 // Please see https://ru.stackoverflow.com/questions/490753
 
 #include <vector>
-#include <string>
+#include <string_view>
 #include <iostream>
-#include <cstring>
+#include <cstring> // memcpy
+#include <cstddef> // size_t
 
 class TestMoveSemantic
 {
