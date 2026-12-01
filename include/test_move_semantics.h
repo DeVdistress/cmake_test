@@ -16,7 +16,7 @@ public:
     TestMoveSemantic(const std::string& buff) : buffSize(buff.size())
     {
         pBuff = new char[buffSize];
-        memcpy(pBuff, buff.c_str(), buffSize);
+        std::swap(pBuff, buff.pBuff);
         std::cout << "( constructor ) was executed" << std::endl;
     }
 
@@ -31,7 +31,7 @@ public:
         , buffSize(other.buffSize)
     {
         pBuff = new char[buffSize];
-        memcpy(pBuff, other.pBuff, buffSize);
+        std::swap(pBuff, other.pBuff);
         std::cout << "( copy constructor ) was executed" << std::endl;
     }
 
@@ -42,7 +42,7 @@ public:
             destroy();
             buffSize = other.buffSize;
             pBuff = new char[buffSize];
-            memcpy(pBuff, other.pBuff, buffSize);
+            std::swap(pBuff, other.pBuff);
             std::cout << "( copy assignment operator ) was executed" << std::endl;
         }
         return *this;
