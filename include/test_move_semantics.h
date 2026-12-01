@@ -13,7 +13,7 @@ public:
         std::cout << "( default constructor ) was executed" << std::endl;
     }
 
-    TestMoveSemantic(const std::string& buff)
+    TestMoveSemantic(const std::string& buff) : buffSize(buff.size())
     {
         pBuff = new char[buffSize];
         memcpy(pBuff, buff.c_str(), buffSize);
