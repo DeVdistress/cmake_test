@@ -4,6 +4,7 @@
 #include <vector>
 #include <string>
 #include <iostream>
+#include <cstring>
 
 class TestMoveSemantic
 {
@@ -13,10 +14,10 @@ public:
         std::cout << "( default constructor ) was executed" << std::endl;
     }
 
-    TestMoveSemantic(const std::string& buff) : buffSize(buff.size())
+    TestMoveSemantic(std::string_view buff) : buffSize(buff.size())
     {
         pBuff = new char[buffSize];
-        std::swap(pBuff, buff.pBuff);
+        std::memcpy(pBuff, buff.data(), buffSize);
         std::cout << "( constructor ) was executed" << std::endl;
     }
 
