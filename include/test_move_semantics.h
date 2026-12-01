@@ -1,7 +1,6 @@
 #pragma once
 // Please see https://ru.stackoverflow.com/questions/490753
 
-#include <vector>
 #include <string_view>
 #include <iostream>
 #include <cstring> // memcpy
@@ -90,5 +89,5 @@ private:
     }
 
     char *pBuff = nullptr;
-    size_t buffSize = 0;
+    std::size_t buffSize = 0;
 };
