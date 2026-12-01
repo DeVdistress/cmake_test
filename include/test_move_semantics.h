@@ -36,7 +36,7 @@ public:
         std::cout << "( copy constructor ) was executed" << std::endl;
     }
 
-    TestMoveSemantic operator=(const TestMoveSemantic& other)
+    TestMoveSemantic& operator=(const TestMoveSemantic& other)
     {
         if (this != &other)
         {
